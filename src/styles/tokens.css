@@ -1,0 +1,97 @@
+/* 配色・寸法の定義。ネイビー・ホワイト・ライトブルーを基調に、利益は緑、損失は赤で示す */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f1f5fa;
+  --surface: #ffffff;
+  --surface-2: #eaf2fa;
+  --surface-3: #dce9f6;
+  --border: #d3deea;
+  --border-strong: #a9bbd0;
+
+  --text: #0f2139;
+  --text-2: #435a75;
+  --text-3: #5b7089;
+
+  --header: #0b2244;
+  --header-text: #ffffff;
+  --header-sub: #a9cdf0;
+
+  --primary: #12305a;
+  --primary-text: #ffffff;
+  --accent: #1c6cb3;
+  --accent-line: #2a7fc9;
+  --accent-soft: #dcebf9;
+  --focus: #2a7fc9;
+
+  --profit: #08754a;
+  --profit-soft: #e1f4ea;
+  --loss: #c22338;
+  --loss-soft: #fdebed;
+  --warn: #8a5200;
+  --warn-soft: #fff3da;
+
+  --long: #0f4f8c;
+  --long-soft: #dcebf9;
+  --short: #5c3a96;
+  --short-soft: #ece4f9;
+
+  --shadow: 0 1px 2px rgb(15 33 57 / 6%), 0 4px 14px rgb(15 33 57 / 5%);
+  --backdrop: rgb(8 20 38 / 55%);
+
+  --radius: 16px;
+  --radius-control: 12px;
+  --control: 52px;
+  --gap: 12px;
+
+  --header-height: 52px;
+  --nav-height: 58px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --font: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #091424;
+  --surface: #122037;
+  --surface-2: #1a2d49;
+  --surface-3: #233b5e;
+  --border: #263d5e;
+  --border-strong: #48658c;
+
+  --text: #e9f1fa;
+  --text-2: #abbfd6;
+  --text-3: #8fa5bf;
+
+  --header: #0b1a31;
+  --header-text: #ffffff;
+  --header-sub: #a9cdf0;
+
+  --primary: #7dbaf0;
+  --primary-text: #08182e;
+  --accent: #8cc3f4;
+  --accent-line: #6db1ee;
+  --accent-soft: #1b3a5e;
+  --focus: #8cc3f4;
+
+  --profit: #55d39a;
+  --profit-soft: #123629;
+  --loss: #ff8a97;
+  --loss-soft: #401c27;
+  --warn: #f6c76f;
+  --warn-soft: #3a2d12;
+
+  --long: #a8d3f7;
+  --long-soft: #17395d;
+  --short: #d1bdf8;
+  --short-soft: #36275c;
+
+  --shadow: none;
+  --backdrop: rgb(2 8 18 / 70%);
+}

@@ -1,0 +1,243 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--header);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* ダブルタップでの拡大だけを止める（指2本での拡大は使える） */
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+  /* 次の入力欄へ移ったときに、上の見出しや下のメニューの裏に隠れないようにする */
+  scroll-padding: calc(var(--header-height) + var(--safe-top) + 16px) 0 calc(var(--nav-height) + var(--safe-bottom) + 16px);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--accent);
+}
+
+ul,
+ol,
+dl {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  line-height: 1.35;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------ 画面の骨格 */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: var(--safe-top) calc(8px + var(--safe-right)) 0 calc(8px + var(--safe-left));
+  background: var(--header);
+  color: var(--header-text);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  max-width: 760px;
+  height: var(--header-height);
+  margin: 0 auto;
+}
+
+.header-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  color: var(--header-text);
+  font-size: 16px;
+}
+
+.header-button:active {
+  background: rgb(255 255 255 / 14%);
+}
+
+.environment-strip {
+  padding: 5px 16px 7px;
+  background: #ffd76a;
+  color: #3b2a00;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 calc(-8px - var(--safe-right)) 0 calc(-8px - var(--safe-left));
+}
+
+.main {
+  max-width: 760px;
+  min-height: calc(100dvh - var(--header-height) - var(--safe-top));
+  margin: 0 auto;
+  padding: 14px calc(14px + var(--safe-right)) calc(var(--nav-height) + var(--safe-bottom) + 28px) calc(14px + var(--safe-left));
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.stack-tight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.nav-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--nav-height);
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.nav-item[aria-current='page'] {
+  color: var(--accent);
+}
+
+.nav-item[aria-current='page']::before {
+  position: absolute;
+  top: -1px;
+  width: 44px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent-line);
+  content: '';
+}
+
+.nav-badge {
+  position: absolute;
+  top: 5px;
+  left: calc(50% + 7px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.nav-badge[data-alert] {
+  background: var(--loss);
+  color: var(--surface);
+}
+
+.boot {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  color: var(--text-2);
+}

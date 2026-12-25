@@ -1,0 +1,5 @@
+# 開発PC（Windows）とほかの環境で改行コードが変わらないようにする
+* text=auto eol=lf
+*.png binary
+# 公開用ファイルは Service Worker が内容を照合するため、Gitに一切変換させない
+docs/** -text

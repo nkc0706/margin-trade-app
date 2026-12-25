@@ -1,0 +1,29 @@
+# 依存・生成物
+node_modules
+dist
+*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# テスト生成物
+test-results
+playwright-report
+e2e/.tmp
+
+# 取引データは絶対にリポジトリへ入れない
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*backup*.json
+*バックアップ*.json
+信用取引*.json
+
+# 秘密情報
+.env
+.env.*
+*.pem
+*.key
